@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070b16">
+<title>Lights Out · 熄灯挑战</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen active">
+    <header class="home-head">
+      <h1 class="logo">LIGHTS<span>OUT</span></h1>
+      <p class="tagline">点一盏灯，翻转自己与上下左右。<br>把亮着的灯全部熄灭。</p>
+    </header>
+    <div id="mode-grid" class="mode-grid"></div>
+    <footer class="home-foot">
+      <button id="btn-mute-home" class="sound-btn" type="button" aria-label="音效开关">
+        <span class="sound-dot"></span><span id="mute-text-home">音效 开</span>
+      </button>
+      <span class="foot-tip">记录只保存在本机</span>
+    </footer>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <button id="btn-back" class="icon-btn" type="button" aria-label="结束并返回">返回</button>
+      <div class="mode-name" id="hud-mode">街机 60 秒</div>
+      <button id="btn-mute-game" class="icon-btn small" type="button" aria-label="音效开关">
+        <span class="sound-dot" id="mute-dot-game"></span>
+      </button>
+    </header>
+
+    <div class="hud" id="hud">
+      <div class="hud-box primary">
+        <span class="hud-k" id="hud-k1">分数</span>
+        <span class="hud-v" id="hud-v1">0</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-k" id="hud-k2">关卡</span>
+        <span class="hud-v" id="hud-v2">1</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-k" id="hud-k3">连击</span>
+        <span class="hud-v" id="hud-v3">0</span>
+      </div>
+    </div>
+
+    <div class="timerbar" id="timerbar"><i id="timerfill"></i></div>
+    <div class="banner" id="banner"></div>
+
+    <div class="board-area" id="board-area">
+      <div class="board-frame" id="board-frame">
+        <div class="corner"></div>
+        <div class="col-labels" id="col-labels"></div>
+        <div class="row-labels" id="row-labels"></div>
+        <div class="board" id="board"></div>
+      </div>
+      <div class="toast-layer" id="toast-layer"></div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="btn ghost" id="btn-undo" type="button">撤销</button>
+      <button class="btn ghost" id="btn-hint" type="button">提示</button>
+    </div>
+    <div class="hintline" id="hud-note"></div>
+  </section>
+
+  <!-- ============ DIFFICULTY CHOOSER ============ -->
+  <div id="difficulty-panel" class="overlay hidden">
+    <div class="over-card">
+      <h2 class="over-title">经典闯关</h2>
+      <p class="over-sub">选择难度开始</p>
+      <div class="diff-row">
+        <button class="diff-btn" type="button" data-diff="easy">
+          <b>简单</b><small>3 × 3</small><em id="diff-best-easy"></em>
+        </button>
+        <button class="diff-btn" type="button" data-diff="normal">
+          <b>普通</b><small>4 × 4</small><em id="diff-best-normal"></em>
+        </button>
+        <button class="diff-btn" type="button" data-diff="hard">
+          <b>困难</b><small>5 × 5</small><em id="diff-best-hard"></em>
+        </button>
+      </div>
+      <button class="btn ghost wide" id="btn-diff-cancel" type="button">取消</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULT OVERLAY ============ -->
+  <div id="overlay" class="overlay hidden">
+    <div class="over-card">
+      <div class="over-badge hidden" id="over-badge">新纪录</div>
+      <h2 class="over-title" id="over-title">时间到</h2>
+      <div class="over-main"><span id="over-main-num">0</span><small id="over-main-unit">分</small></div>
+      <div class="over-sub" id="over-sub"></div>
+      <div class="over-stats" id="over-stats"></div>
+      <div class="over-actions">
+        <button class="btn primary" id="btn-again" type="button">再来一次</button>
+        <button class="btn ghost" id="btn-home" type="button">返回首页</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
